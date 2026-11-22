@@ -143,16 +143,16 @@ export function NewspaperApp() {
     setMeta('meta[property="og:description"]', "property", description);
     setMeta('meta[property="og:url"]', "property", canonical);
     setMeta('meta[property="og:type"]', "property", "website");
-    setMeta('meta[property="og:image"]', "property", "https://res.cloudinary.com/djm9pwfzu/image/upload/v1785834120/Javan_Bharat_pubkvw.png");
+    setMeta('meta[property="og:image"]', "property", "https://res.cloudinary.com/djm9pwfzu/image/upload/v1795324296/jawan-bharat-logo_i7m38j.png");
     setMeta('meta[name="twitter:card"]', "name", "summary_large_image");
-    setMeta('meta[name="twitter:image"]', "name", "https://res.cloudinary.com/djm9pwfzu/image/upload/v1785834120/Javan_Bharat_pubkvw.png");
+    setMeta('meta[name="twitter:image"]', "name", "https://res.cloudinary.com/djm9pwfzu/image/upload/v1795324296/jawan-bharat-logo_i7m38j.png");
     setMeta('meta[name="robots"]', "name", "index,follow,max-image-preview:large");
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
     link.href = canonical;
     const structuredData = {
       "@context": "https://schema.org", "@graph": [
-        { "@type": "Organization", "@id": "https://epaper.jawanbharat.com/#organization", name: "Jawan Bharat", url: "https://epaper.jawanbharat.com/", logo: { "@type": "ImageObject", url: "https://res.cloudinary.com/djm9pwfzu/image/upload/v1785834120/Javan_Bharat_pubkvw.png" } },
+        { "@type": "Organization", "@id": "https://epaper.jawanbharat.com/#organization", name: "Jawan Bharat", url: "https://epaper.jawanbharat.com/", logo: { "@type": "ImageObject", url: "https://res.cloudinary.com/djm9pwfzu/image/upload/v1795324296/jawan-bharat-logo_i7m38j.png" } },
         { "@type": "WebSite", "@id": "https://epaper.jawanbharat.com/#website", url: "https://epaper.jawanbharat.com/", name: "Jawan Bharat ePaper", publisher: { "@id": "https://epaper.jawanbharat.com/#organization" }, inLanguage: ["mr", "en"] },
         { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://epaper.jawanbharat.com/" }, ...(isEdition ? [{ "@type": "ListItem", position: 2, name: `ePaper ${date}`, item: canonical }] : [])] },
         ...(newspaperData?.pages[0]?.imageUrl ? [{ "@type": "ImageObject", contentUrl: newspaperData.pages[0].imageUrl, name: `Jawan Bharat newspaper front page ${date}`, description: `Front page of Jawan Bharat Marathi newspaper published on ${date}` }] : [])
@@ -434,7 +434,6 @@ export function NewspaperApp() {
             <h1 id="about-jawan-bharat" className="text-2xl font-bold">'जवान भारत' जळगाव येथून प्रकाशित होणारे मराठी दैनिक आहे.</h1>
             <p>दैनिक "जवान भारत" हे उत्तर महाराष्ट्रासह विदर्भ आणि मराठवाड्यातील वाचकांचे व्यासपीठ आहे. जळगाव, धुळे, नंदुरबार, नाशिक, बुलढाणा, अकोला, वाशिम, छत्रपती संभाजीनगर आणि जालना जिल्ह्यांत या दैनिकाचे वितरण होते.</p>
             <p>Read the Jawan Bharat ePaper, a Marathi daily newspaper published from Jalgaon. Jawan Bharat serves readers across North Maharashtra, Vidarbha and Marathwada, with circulation in Jalgaon, Dhule, Nandurbar, Nashik, Buldhana, Akola, Washim, Chhatrapati Sambhajinagar and Jalna.</p>
-            <p className="text-sm">आजचा जवान भारत पेपर किंवा उपलब्ध मागील अंक वाचण्यासाठी दिनदर्शिकेतून प्रकाशन तारीख निवडा. प्रत्येक उपलब्ध अंकाची स्वतंत्र लिंक सामायिक करता येते.</p>
           </section>}
         </div>
       </div>
