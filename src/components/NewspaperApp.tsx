@@ -143,16 +143,16 @@ export function NewspaperApp() {
     setMeta('meta[property="og:description"]', "property", description);
     setMeta('meta[property="og:url"]', "property", canonical);
     setMeta('meta[property="og:type"]', "property", "website");
-    setMeta('meta[property="og:image"]', "property", "https://res.cloudinary.com/djm9pwfzu/image/upload/v1795336630/jawan-bharat-two-line_ltsf5i.png");
+    setMeta('meta[property="og:image"]', "property", "https://res.cloudinary.com/djm9pwfzu/image/upload/v1795339874/jawan-bharat-og-1200x630-padded_pogqt2.png");
     setMeta('meta[name="twitter:card"]', "name", "summary_large_image");
-    setMeta('meta[name="twitter:image"]', "name", "https://res.cloudinary.com/djm9pwfzu/image/upload/v1795336630/jawan-bharat-two-line_ltsf5i.png");
+    setMeta('meta[name="twitter:image"]', "name", "https://res.cloudinary.com/djm9pwfzu/image/upload/v1795339874/jawan-bharat-og-1200x630-padded_pogqt2.png");
     setMeta('meta[name="robots"]', "name", "index,follow,max-image-preview:large");
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
     link.href = canonical;
     const structuredData = {
       "@context": "https://schema.org", "@graph": [
-        { "@type": "Organization", "@id": "https://epaper.jawanbharat.com/#organization", name: "Jawan Bharat", url: "https://epaper.jawanbharat.com/", logo: { "@type": "ImageObject", url: "https://res.cloudinary.com/djm9pwfzu/image/upload/v1795336630/jawan-bharat-two-line_ltsf5i.png" } },
+        { "@type": "Organization", "@id": "https://epaper.jawanbharat.com/#organization", name: "Jawan Bharat", url: "https://epaper.jawanbharat.com/", logo: { "@type": "ImageObject", url: "https://res.cloudinary.com/djm9pwfzu/image/upload/v1795339874/jawan-bharat-og-1200x630-padded_pogqt2.png" } },
         { "@type": "WebSite", "@id": "https://epaper.jawanbharat.com/#website", url: "https://epaper.jawanbharat.com/", name: "Jawan Bharat ePaper", publisher: { "@id": "https://epaper.jawanbharat.com/#organization" }, inLanguage: ["mr", "en"] },
         { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://epaper.jawanbharat.com/" }, ...(isEdition ? [{ "@type": "ListItem", position: 2, name: `ePaper ${date}`, item: canonical }] : [])] },
         ...(newspaperData?.pages[0]?.imageUrl ? [{ "@type": "ImageObject", contentUrl: newspaperData.pages[0].imageUrl, name: `Jawan Bharat newspaper front page ${date}`, description: `Front page of Jawan Bharat Marathi newspaper published on ${date}` }] : [])
