@@ -33,7 +33,7 @@ export function CroppedImage() {
       try {
         const croppedImage = await supabaseCroppedImageService.getCroppedImageById(id);
 
-        if (croppedImage) {
+        if (croppedImage.success && croppedImage.data) {
           // Prioritize Cloudinary URL if available, otherwise use local image data
           const imageUrl = croppedImage.data?.cloudinary_url;
           setImageData(imageUrl);
