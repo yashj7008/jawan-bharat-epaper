@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/view-crop/:id",
+      "destination": "/api/cropped-preview?id=:id"
+    },
+    {
       "source": "/cropped/:id",
       "destination": "/api/cropped-preview?id=:id"
     },

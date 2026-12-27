@@ -48,6 +48,7 @@ function App() {
             </Route>
             <Route path="/cropped/:id" element={<CroppedImage />} />
             <Route path="/view-crop/:id" element={<CroppedImage />} />
+            <Route path="/app-crop/:id" element={<CroppedImage />} />
             <Route path="/signin" element={<SignIn />} />
             <Route path="/signup" element={<SignUp />} />
             <Route path="/reset-password" element={<ResetPassword />} />

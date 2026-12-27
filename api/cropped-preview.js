@@ -39,7 +39,7 @@ export default async function handler(req, res) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:image" content="${src}">
-</head><body><img src="${src}" alt="${title}"><script>location.replace("/view-crop/${id}")</script></body></html>`);
+</head><body><img src="${src}" alt="${title}"><script>location.replace("/app-crop/${id}")</script></body></html>`);
   } catch {
     return res.status(503).send('Preview unavailable');
   }
