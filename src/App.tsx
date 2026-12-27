@@ -47,6 +47,7 @@ function App() {
               <Route path="newspapers/:id/edit" element={<EditNewspaperPage />} />
             </Route>
             <Route path="/cropped/:id" element={<CroppedImage />} />
+            <Route path="/view-crop/:id" element={<CroppedImage />} />
             <Route path="/signin" element={<SignIn />} />
             <Route path="/signup" element={<SignUp />} />
             <Route path="/reset-password" element={<ResetPassword />} />

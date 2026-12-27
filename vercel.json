@@ -2,15 +2,11 @@
   "rewrites": [
     {
       "source": "/cropped/:id",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Ff]acebookexternalhit|Facebot|Twitterbot|WhatsApp|LinkedInBot|Slackbot|TelegramBot|Discordbot|Googlebot).*"
-        }
-      ],
       "destination": "/api/cropped-preview?id=:id"
     },
-    { "source": "/(.*)", "destination": "/" }
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
   ]
 }

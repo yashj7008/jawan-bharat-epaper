@@ -70,7 +70,7 @@ export function CroppedImage() {
   };
 
   const handleShare = (platform: string) => {
-    const currentUrl = window.location.href;
+    const currentUrl = `${window.location.origin}/cropped/${encodeURIComponent(id || "")}`;
     const shareText = pageInfo || "Check out this cropped newspaper image!";
 
     switch (platform) {
