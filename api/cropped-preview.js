@@ -26,7 +26,12 @@ export default async function handler(req, res) {
     }
     const page = 'https://epaper.jawanbharat.com/cropped/' + encodeURIComponent(id);
     const title = escapeHtml(data.page_info || 'Jawan Bharat ePaper');
-    const src = escapeHtml(image.href);
+    // Fit the entire crop inside a standard social preview without cutting off text.
+    const preview = new URL(image.href);
+    if (preview.pathname.includes('/image/upload/')) {
+      preview.pathname = preview.pathname.replace('/image/upload/', '/image/upload/c_pad,w_1200,h_630,b_white,f_jpg,q_auto/');
+    }
+    const src = escapeHtml(preview.href);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, s-maxage=300');
     return res.status(200).send(`<!doctype html><html lang="mr"><head>
@@ -36,6 +41,10 @@ export default async function handler(req, res) {
 <meta property="og:description" content="Jawan Bharat ePaper">
 <meta property="og:url" content="${page}">
 <meta property="og:image" content="${src}">
+<meta property="og:image:secure_url" content="${src}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:image" content="${src}">
